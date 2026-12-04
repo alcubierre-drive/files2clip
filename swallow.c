@@ -183,7 +183,6 @@ static int swallow_truncate(const char *path, off_t size, struct fuse_file_info 
 }
 
 static int swallow_release(const char *path, struct fuse_file_info *fi) {
-    (void) path;
     swallowfs_t *s = get_fs();
     VirtualFile *vf = (VirtualFile *)(uintptr_t)fi->fh;
     if (!vf)
@@ -200,7 +199,7 @@ static int swallow_release(const char *path, struct fuse_file_info *fi) {
 
     // Last handle closed: hand the contents over, outside the lock.
     if (s->callback) {
-        swallow_buf_t b = { .buf = vf->data, .sz = vf->len };
+        swallow_buf_t b = { .path = path, .buf = vf->data, .sz = vf->len };
         s->callback(b, s->ctx);
     }
     vf_free(vf);

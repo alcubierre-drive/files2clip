@@ -70,6 +70,7 @@ static const struct zwlr_data_control_source_v1_listener src_listener = { src_se
 
 // FUSE thread; libwayland-client requests are thread-safe, main() dispatches.
 static void on_swallow(swallow_buf_t buf, void* ctx) {
+    fprintf(stderr, "files2clip swallowing '%s' (%li bytes)\n", buf.path, buf.sz);
     clip_t* c = ctx;
     blob_t* b = malloc(sizeof *b + buf.sz);
     if (!b)

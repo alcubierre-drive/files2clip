@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 typedef struct swallowfs_t swallowfs_t;
-typedef struct { char* buf; size_t sz; } swallow_buf_t;
+typedef struct { const char* path; char* buf; size_t sz; } swallow_buf_t;
 
 // Mount a "swallow" filesystem at dir (must exist) and serve it from a
 // background thread. Every file written into dir disappears once its last
