@@ -285,8 +285,9 @@ swallowfs_t *swallowfs_init(const char *dir, void (*callback)(swallow_buf_t buf,
     pthread_mutex_init(&s->lock, NULL);
 
     char argv0[] = "swallowfs";
-    char *argv[] = { argv0, NULL };
-    struct fuse_args args = FUSE_ARGS_INIT(1, argv);
+    char argv1[] = "-osubtype=swallowfs";
+    char *argv[] = { argv0, argv1, NULL };
+    struct fuse_args args = FUSE_ARGS_INIT(2, argv);
     s->fuse = fuse_new(&args, &swallow_ops, sizeof(swallow_ops), s);
     fuse_opt_free_args(&args);
     if (!s->fuse)
